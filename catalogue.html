@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layouni Event, catalogue traiteur</title>
+<meta name="description" content="Catalogue traiteur Layouni Event à Gammarth : bouchées, verrines et plats fins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wght@5..1200,300..700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F5;--surface:#FFF;--alt:#F1ECE4;--ink:#1C1B1A;--soft:#5B5650;--line:#E3DDD4;--accent:#B45309;--accent-soft:#F6E8D7;
+--serif:"Playfair",Georgia,serif;--sans:"Poppins",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,100% - 40px);margin:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font:500 22px var(--serif)}
+.brand img{width:76px;height:76px;object-fit:contain}
+.btn{display:inline-block;padding:12px 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-weight:400;font-size:13px;white-space:nowrap;transition:background .2s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+
+.hero{position:relative;overflow:hidden;color:var(--bg);padding:clamp(28px,4vw,56px) 14px;min-height:clamp(420px,58vw,720px);display:flex;align-items:center;justify-content:center}
+.hero::before{content:"";position:absolute;inset:-8px;background:url("Images/ar plan/arrier plan header.png") center/cover no-repeat;filter:blur(2.5px);transform:scale(1.03)}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.hero__frame{position:relative;z-index:1;width:min(980px,100%);background:rgba(28,27,26,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--accent);outline:1px solid rgba(246,232,215,.22);outline-offset:-8px;text-align:center;padding:clamp(56px,9vw,110px) 24px}
+.hero h1{font-size:clamp(36px,6vw,70px);max-width:17ch;margin:auto}
+.hero p{max-width:54ch;margin:22px auto 34px;color:#D9D2C8}
+.hero .btn{background:var(--accent);border-color:var(--accent);margin:4px}
+.hero .btn.ghost{background:none;border-color:var(--accent-soft)}
+
+.bar{position:sticky;top:0;z-index:10;background:rgba(250,248,245,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:24px;padding:12px 0}
+.chips{display:flex;gap:4px;overflow-x:auto;flex:1;padding:4px}
+.chip{font:400 13px var(--sans);white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--soft);cursor:pointer}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#search{font:300 13px var(--sans);width:220px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+
+#catalogue{padding:64px 0 88px}
+.head{text-align:center;margin-bottom:48px}
+.head h2{font-size:clamp(30px,4vw,42px)}
+.head p{color:var(--soft);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:44px 28px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);padding:10px;transition:box-shadow .3s,border-color .3s}
+.card:hover{border-color:var(--accent);box-shadow:0 22px 44px -24px rgba(28,27,26,.35)}
+.media{position:relative;aspect-ratio:4/3;background:var(--alt);overflow:hidden}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:var(--accent-soft);color:#7C3B08;font-size:12px;font-weight:400;padding:4px 12px;pointer-events:none}
+.body{display:flex;flex-direction:column;flex:1;text-align:center;padding:22px 12px 12px}
+.body h3{font-size:23px}
+.body p{color:var(--soft);font-size:13.5px;margin:8px 0 20px}
+.price{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font:500 24px var(--serif);color:var(--accent)}
+.price small{font:300 12px var(--sans);color:var(--soft)}
+.order{font-size:13px;font-weight:400;margin-top:10px;text-underline-offset:5px;text-decoration-color:var(--accent)}
+#empty{text-align:center;padding:40px;border:1px dashed var(--line)}
+
+footer{background:var(--ink);color:#D9D2C8;padding:72px 0 32px;text-align:center}
+footer h2{color:var(--bg);font-size:clamp(28px,4vw,40px)}
+.contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;margin:28px 0 48px}
+footer .note{border-top:1px solid rgba(246,232,215,.18);padding-top:24px;font-size:12px;margin:0}
+@media(max-width:700px){.bar .wrap{flex-direction:column;align-items:stretch;gap:6px}#search{width:100%;font-size:16px}.brand span{font-size:17px}.brand img{width:52px;height:52px}.btn{padding:10px 14px}html{scroll-padding-top:130px}.hero{min-height:420px;padding:20px 10px}.hero__frame{padding:44px 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap" id="top">
+  <a class="brand" href="#top"><img src="Images/logo/logo_layouni.png" alt=""><span>Layouni Event</span></a>
+  <a class="btn" href="tel:+21623210892">+216 23 210 892</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero__frame">
+    <h1>L’art de recevoir, une bouchée à la fois</h1>
+    <p>Bouchées salées, verrines fraîches et plats fins préparés pour vos mariages, réceptions et événements d’entreprise.</p>
+    <a class="btn" href="#catalogue">Découvrir le catalogue</a>
+    <a class="btn ghost" href="https://wa.me/21623210892">Demander un devis</a>
+  </div>
+</section>
+
+<nav class="bar" aria-label="Catégories et recherche">
+  <div class="wrap">
+    <div class="chips">
+      <button class="chip" data-filter="all" aria-pressed="true">Tout</button>
+      <button class="chip" data-filter="bouchees">Bouchées salées</button>
+      <button class="chip" data-filter="sucrees">Bouchées sucrées</button>
+      <button class="chip" data-filter="froid">Salées froides</button>
+      <button class="chip" data-filter="crevette">Crevettes</button>
+      <button class="chip" data-filter="verrines">Verrines</button>
+      <button class="chip" data-filter="canape">Canapé</button>
+      <button class="chip" data-filter="canape_froid">Canapés froids</button>
+      <button class="chip" data-filter="chaud">Salées chaudes</button>
+      <button class="chip" data-filter="mer">Fruits de mer</button>
+      <button class="chip" data-filter="boeuf">Bœuf</button>
+      <button class="chip" data-filter="poulet">Poulet</button>
+    </div>
+    <input id="search" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
+  </div>
+</nav>
+
+<section id="catalogue" class="wrap">
+  <div class="head">
+    <h2>Notre carte</h2>
+    <p>Devis personnalisé selon le nombre de convives et le service.</p>
+  </div>
+  <div class="grid">
+
+    <article class="card" data-cat="chaud mer">
+      <div class="media"><img src="Images/Poulpe.jpeg" alt="Brochette de Poulpe" loading="lazy"><span class="tag">Sur commande</span></div>       <div class="body"><h3>Brochette de Poulpe</h3><p>Brochette de poulpe à la marinade kerkenaise.</p><div class="price">6,5 DT <small>la pi� ¨ce</small></div></div>     </article>
+    <article class="card" data-cat="bouchees chaud boeuf">
+      <div class="media"><img src="Images/20250412_132827.png" alt="Brochette de bœuf yakitori" loading="lazy"></div>
+      <div class="body"><h3>Brochette de bœuf yakitori</h3><p>Bœuf mariné à la sauce yakitori, grillé et servi sur brochette.</p><div class="price">4,5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees chaud boeuf">
+      <div class="media"><img src="Images/Boeuf Légume.webp" alt="Brochette de Boeuf Légume" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Brochette de Boeuf Légume</h3><p>Brochette de bœuf et légumes grillés, marinés et servis sur brochette.</p><div class="price">4,5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees chaud">
+      <div class="media"><img src="Images/Brik Dannouni .png" alt="Assortiment de Brik Dannouni" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Assortiment de Brik Dannouni</h3><p>Assortiment de bricks dannouni croustillantes.</p><div class="price">1,8 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees chaud">
+      <div class="media"><img src="Images/1ee4a473-d12f-4827-aabf-edba711e817f.webp" alt="Mini CheeseBurger" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Mini CheeseBurger</h3><p>Mini burger au fromage fondant, format cocktail.</p><div class="price">2,5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees froid">
+      <div class="media"><img src="Images/Cuillère de Blini Pesto Saumon.png" alt="Cuillère de Blini Pesto Saumon" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Cuillère de Blini Pesto Saumon</h3><p>Cuillère de blini, saumon et pesto, servie en format cuillère.</p><div class="price">3 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees froid">
+      <div class="media"><img src="Images/Couneffa Soumon.webp" alt="Mini Kouneffa Saumon" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Mini Kouneffa Saumon</h3><p>Mini kouneffa garnie de saumon.</p><div class="price">3 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees froid">
+      <div class="media"><img src="Images/Mini Ficasé Croustillant au thon.jpg" alt="Mini Ficasé Croustillant au thon" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Mini Ficasé Croustillant au thon</h3><p>Mini ficassé croustillant garni de thon.</p><div class="price">2,2 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees froid">
+      <div class="media"><img src="Images/Mini sandwith aux Saoumon.jpg" alt="Mini Sandwitch Saumon" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Mini Sandwitch Saumon</h3><p>Mini sandwich garni de saumon.</p><div class="price">2,8 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees froid">
+      <div class="media"><img src="Images/20260216_144149.png" alt="Assortiment du Canapées" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Assortiment du Canapées</h3><p>Blini saumon &amp; œuf de lompe - choux mousse de thon &amp; noix.</p><div class="price">3 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees froid">
+      <div class="media"><img src="Images/Assotiment des tartelettes .webp" alt="Assotiment des tartelettes" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Assotiment des tartelettes</h3><p>Assortiment de tartelettes salées garnies.</p><div class="price">3 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees chaud crevette mer">
+      <div class="media"><img src="Images/Brochette de crevette en doigt de fée.png" alt="Brochette de crevette en doigt de fée" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Brochette de crevette en doigt de fée</h3><p>Brochette de crevette avec sauce agré-doux, servie en format doigt de fée.</p><div class="price">5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees chaud crevette mer">
+      <div class="media"><img src="Images/Brochette de crevette Filet d'amande.png" alt="Brochette de Crevette filet d'amande" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Brochette de Crevette filet d'amande</h3><p>Brochette de crevette avec filet d'amande, servie chaude.</p><div class="price">6 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees chaud crevette mer">
+      <div class="media"><img src="Images/Crevette Tempura.webp" alt="Crevette Tempura" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Crevette Tempura</h3><p>Crevette enrobée de tempura croustillante, dorée à la friture.</p><div class="price">5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees chaud mer">
+      <div class="media"><img src="Images/Brochette de Calamar.jpg" alt="Brochette de Calamar Citron" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Brochette de Calamar Citron</h3><p>Brochette de calamar marinée au citron, grillée et servie chaude.</p><div class="price">Sur devis <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees froid crevette mer">
+      <div class="media"><img src="Images/Crevette Pesto.webp" alt="Coupelle de Crevette Pesto" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Coupelle de Crevette Pesto</h3><p>Coupelle de crevette nappée de sauce pesto.</p><div class="price">3,7 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees froid">
+      <div class="media"><img src="Images/Chesse Cake .jpg" alt="Cheesecake Betterave &amp; Bresaola" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Cheesecake Betterave &amp; Bresaola</h3><p>Cheesecake salé à la betterave, garni de bresaola.</p><div class="price">3,6 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees froid mer">
+      <div class="media"><img src="Images/Assortiment de Cheesecakes Salés – Crevette, Saumon &amp; Thon.webp" alt="Assortiment de Cheesecakes Salés – Crevette, Saumon &amp; Thon" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Assortiment de Cheesecakes Salés – Crevette, Saumon &amp; Thon</h3><p>Assortiment de cheesecakes salés garnis de crevette, saumon et thon.</p><div class="price">3,8 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees chaud poulet">
+      <div class="media"><img src="Images/WhatsApp Image 2026-12-19 at 23.21.57.jpeg" alt="sucette de poulet sauce cacahuète" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>sucette de poulet sauce cacahuète</h3><p>Sucette de poulet nappée de sauce cacahuète.</p><div class="price">3,5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="chaud poulet">
+      <div class="media"><img src="Images/sucette de poulet Pistache.png" alt="Cuillère de Poulet Pistache Fromage de chèvre" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Cuillère de Poulet Pistache Fromage de chèvre</h3><p>Cuillère de poulet avec pistache et fromage de chèvre.</p><div class="price">4,5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="bouchees chaud poulet">
+      <div class="media"><img src="Images/Doigt de féé Poulet Menthe.webp" alt="Doigt de fée Poulet &amp; Menthe" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Doigt de fée Poulet &amp; Menthe</h3><p>Doigt de fée garni de poulet parfumé à la menthe.</p><div class="price">3,2 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="verrines froid mer">
+      <div class="media"><img src="Images/Crevette Ananas Avocatb .webp" alt="Cuillère de Crevette ananas et avocat" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Cuillère de Crevette ananas et avocat</h3><p>Crevettes grillées, ananas mariné, mousse d’avocat et menthe.</p><div class="price">4,5 DT <small>la verrine</small></div></div>
+    </article>
+    <article class="card" data-cat="verrines froid mer">
+      <div class="media"><img src="Images/verrine de Crevette Avocat.webp" alt="Verrine de Crevette &amp; Mousse Avocat" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Verrine de Crevette &amp; Mousse Avocat</h3><p>Crevettes fraîches sur mousse d’avocat onctueuse.</p><div class="price">5,5 DT <small>la verrine</small></div></div>
+    </article>
+    <article class="card" data-cat="verrines froid">
+      <div class="media"><img src="Images/Verrine Bresaola.webp" alt="Verine à l’italienne" loading="lazy"><span class="tag">Signature</span></div>
+      <div class="body"><h3>Verine à l’italienne</h3><p>Une alliance raffinée de figues séchées, noix croquantes, bresaola délicate et mini mozzarella, pour une bouchée gourmande aux saveurs italiennes.</p><div class="price">4,5 DT <small>la verrine</small></div></div>
+    </article>
+    <article class="card" data-cat="sucrees verrines">
+      <div class="media"><img src="Images/- Verrine Rose Prestige.jpg" alt="Verrine Rose Prestige" loading="lazy"><span class="tag">Signature</span></div>
+      <div class="body"><h3>Verrine Rose Prestige</h3><p>Verrine raffinée aux saveurs délicates, présentée avec élégance.</p><div class="price">4 DT <small>la verrine</small></div></div>
+    </article>
+    <article class="card" data-cat="chaud poulet">
+      <div class="media"><img src="Images/726752c7-44ea-4064-8106-e2d0543b44e9.webp" alt="Poulet a la crème d'ail" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Poulet a la crème d'ail</h3><p>Poulet mariné à l'ail, cuit à la crème et servi avec sa garniture.</p><div class="price">3,5 DT <small>par personne</small></div></div>
+    </article>
+    <article class="card" data-cat="sucrees">
+      <div class="media"><img src="Images/Macarons Gourmands.jpg" alt="Macarons variés" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Macarons Variés</h3><p>Assortiment de macarons gourmands.</p><div class="price">2 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="chaud poulet">
+      <div class="media"><img src="Images/Brochette de Poulet laqué a l'orange.webp" alt="Brochette de Poulet laqué a l'orange" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Brochette de Poulet laqué a l'orange</h3><p>Brochette de poulet mariné, laquée à l'orange, grillée sur brochette.</p><div class="price">3,5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="chaud poulet">
+      <div class="media"><img src="Images/Brochette de Poulet Sésame.png" alt="Brochette de poulet Sésame" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Brochette de poulet Sésame</h3><p>Brochette de poulet mariné, garnie de graines de sésame et grillée.</p><div class="price">3,5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="froid mer">
+      <div class="media"><img src="Images/Cuillère de Saumon Teryaki.png" alt="Cuillère de Saumon Teryaki" loading="lazy"><span class="tag">Frais</span></div>
+      <div class="body"><h3>Cuillère de Saumon Teryaki</h3><p>Saumon en cuillère, nappé de sauce teriyaki et servi avec sa garniture.</p><div class="price">7 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="chaud poulet">
+      <div class="media"><img src="Images/Brochette de Poulet laqué a l'orange.webp" alt="Brochette de Poulet laqué a l'orange" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Brochette de Poulet laqué a l'orange</h3><p>Brochette de poulet mariné, laquée à l'orange, grillée sur brochette.</p><div class="price">3,5 DT <small>la pièce</small></div></div>
+    </article>
+    <article class="card" data-cat="chaud poulet">
+      <div class="media"><img src="Images/Brochette de Poulet Sésame.png" alt="Brochette de poulet Sésame" loading="lazy"><span class="tag">Sur commande</span></div>
+      <div class="body"><h3>Brochette de poulet Sésame</h3><p>Brochette de poulet mariné, garnie de graines de sésame et grillée.</p><div class="price">3,5 DT <small>la pièce</small></div></div>
+    </article>
+  </div>
+  <p id="empty" hidden>Aucun produit ne correspond. Essayez un autre mot ou choisissez « Tout ».</p>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Parlons de votre événement</h2>
+    <div class="contacts">
+      <a href="https://wa.me/21623210892">WhatsApp : +216 23 210 892</a>
+      <a href="mailto:LayouniEvent@gmail.com">LayouniEvent@gmail.com</a>
+      <span>Gammarth Village, Tunisie</span>
+    </div>
+    <p class="note">Layouni Event, Catering &amp; Event Experience</p>
+  </div>
+</footer>
+
+<script>
+const cards=[...document.querySelectorAll('.card')],chips=[...document.querySelectorAll('.chip')];
+const search=document.getElementById('search');
+const norm=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let filter='all';
+function apply(){
+  const q=norm(search.value.trim());
+  let n=0;
+  cards.forEach(c=>{
+    const show=(filter==='all'||c.dataset.cat.split(' ').includes(filter)||filter==='canape_froid'&&c.dataset.cat.split(' ').includes('canape'))&&norm(c.querySelector('.body').textContent).includes(q);
+    c.hidden=!show;
+    if(show)n++;else c.querySelector('video')?.pause();
+  });
+  document.getElementById('empty').hidden=n>0;
+}
+chips.forEach(chip=>{
+  const f=chip.dataset.filter;
+  chip.hidden=f!=='all'&&!cards.some(c=>c.dataset.cat.split(' ').includes(f)&&(f!=='canape_froid'||c.dataset.cat.split(' ').includes('canape')));
+  chip.setAttribute('aria-pressed',f==='all');
+  chip.onclick=()=>{filter=f;chips.forEach(c=>c.setAttribute('aria-pressed',c===chip));apply()};
+});
+search.oninput=apply;
+function q(s){return s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'').slice(0,3);}
+cards.forEach(c=>{
+  const a=document.createElement('a');
+  a.className='order';a.textContent='Commander sur WhatsApp';
+  a.href='https://wa.me/21623210892?text='+encodeURIComponent('Bonjour, je souhaite commander : '+c.querySelector('h3').textContent);
+  c.querySelector('.body').append(a);
+});
+</script>
+</body>
+</html>
+
+
+
